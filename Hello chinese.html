@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>它起作用了！</title>
+    <style>
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      h1 {
+        animation-name: rainbow;
+        animation-duration: 5s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      h1, p {
+        margin: 0.8rem 0;
+      }
+      @keyframes rainbow {
+        0% { color: #ff0000; }
+        17% { color: #ffff00; }
+        33% { color: #00ff00; }
+        50% { color: #00ffff; }
+        67% { color: #0000ff; }
+        83% { color: #ff00ff; }
+        100% { color: #ff0000; }
+      }
+    </style>
+  </head>
+  <head>
+    <main>
+      <h1>它起作用了！</h1>
+      <p>支持透明背景，且 JavaScript 可以正常工作。</p>
+      <p><button class="clickme">点击我！</button></p>
+      <p>你可以在扩展和iframe之间发送消息。尝试向这个iframe发送一条消息。</p>
+<input type="text" class="input" value="来自内嵌网页的问候！">
+<button class="send">发送！</button>
+      <p class="received"></p>
+    </main>
+    <script>
+      let clicks = 0;
+      document.querySelector(".clickme").addEventListener("click", (e) => {
+        clicks++;
+        e.target.textContent = `点击次数：${clicks}`;
+      });
+
+      document.querySelector(".send").addEventListener("click", (e) => {
+        const message = document.querySelector(".input").value;
+        document.querySelector(".input").value = "";
+        window.parent.postMessage(message, "*");
+      });
+
+      window.addEventListener("message", (e) => {
+        if (e.source === window.parent && e.source !== window) {
+          document.querySelector(".received").textContent = `Last message received by iframe: ${e.data}`;
+        }
+      });
+    </script>
+  </head>
+<p>许多网站出于安全原因阻止其他网站嵌入它们。像“鼠标的x坐标”和“按下鼠标？”这样的阻止措施在光标位于框架上时无效，除非您把交互性功能设为不成立（false）。</p>
+</html>
